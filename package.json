@@ -1,0 +1,27 @@
+{
+  "name": "seqalign-lab",
+  "version": "1.0.0",
+  "description": "SeqAlign Lab：纯前端、零依赖的核酸/蛋白质序列比对可视化教学与实验平台（NW / SW / Gotoh 仿射 / Hirschberg / 带状 DP / k-mer 种子链化 + 交互式可视化）",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "keywords": [
+    "bioinformatics",
+    "sequence-alignment",
+    "needleman-wunsch",
+    "smith-waterman",
+    "gotoh",
+    "hirschberg",
+    "k-mer",
+    "visualization"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "bench": "node scripts/bench.mjs",
+    "serve": "node scripts/serve.mjs",
+    "fetch-examples": "node scripts/fetch-examples.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

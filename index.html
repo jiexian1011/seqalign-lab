@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeqAlign Lab · 序列比对可视化实验室</title>
+  <meta name="description" content="SeqAlign Lab：纯前端、零依赖的核酸/蛋白质序列比对与可视化教学实验平台，支持 NW、SW、半全局、Gotoh 仿射、Hirschberg、带状 DP 与 k-mer 种子链化算法。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath d='M20 12c0 12 24 12 24 24s-24 12-24 24M44 12c0 12-24 12-24 24s24 12 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30">
+            <path d="M18 10c0 14 28 14 28 28S18 52 18 54M46 10c0 14-28 14-28 28s28 14 28 16" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" />
+            <circle cx="32" cy="24" r="2.6" fill="#99f6e4" />
+            <circle cx="32" cy="40" r="2.6" fill="#c7d2fe" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SeqAlign Lab <span class="brand-cn">序列比对可视化实验室</span></h1>
+          <p>纯前端 · 零依赖 · 本地计算：从动态规划矩阵到 k-mer 种子链化的交互式实验平台</p>
+        </div>
+      </div>
+      <div class="header-tags">
+        <span class="tag tag-teal">MIT License</span>
+        <span class="tag">零运行时依赖</span>
+        <a class="tag tag-link" href="https://github.com/jiexian1011/seqalign-lab" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ============ 控制面板 ============ -->
+    <section class="card control-card" aria-label="序列与参数输入">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="dot"></span>
+          <h2>序列与参数</h2>
+        </div>
+        <div class="example-bar">
+          <label for="exampleSelect">内置示例</label>
+          <select id="exampleSelect" aria-label="选择内置示例"></select>
+          <button id="applyExample" class="btn btn-ghost btn-sm" type="button">载入示例</button>
+        </div>
+      </div>
+
+      <div class="seq-grid">
+        <div class="seq-box">
+          <div class="seq-label">
+            <span class="seq-tag seq-tag-a">A</span>
+            <span>查询序列 Query</span>
+            <span class="seq-meta"><span id="lenA">0</span> 字符 · <span id="typeA">DNA</span></span>
+          </div>
+          <textarea id="seqA" spellcheck="false" autocapitalize="characters" placeholder="粘贴或输入第一条序列（支持 FASTA 格式，自动去除标题行与空白）…"></textarea>
+        </div>
+        <div class="seq-toolbar" aria-hidden="false">
+          <button id="btnSwap" class="btn btn-icon" type="button" title="交换 A / B" aria-label="交换 A / B">⇅</button>
+          <button id="btnClear" class="btn btn-icon" type="button" title="清空两条序列" aria-label="清空序列">✕</button>
+        </div>
+        <div class="seq-box">
+          <div class="seq-label">
+            <span class="seq-tag seq-tag-b">B</span>
+            <span>目标序列 Sbjct</span>
+            <span class="seq-meta"><span id="lenB">0</span> 字符 · <span id="typeB">DNA</span></span>
+          </div>
+          <textarea id="seqB" spellcheck="false" autocapitalize="characters" placeholder="粘贴或输入第二条序列…"></textarea>
+        </div>
+      </div>
+
+      <div class="param-grid">
+        <div class="field">
+          <label for="algorithm">比对算法</label>
+          <select id="algorithm"></select>
+        </div>
+        <div class="field">
+          <label for="mode">比对模式</label>
+          <select id="mode"></select>
+        </div>
+        <div class="field" id="fieldMatch">
+          <label for="match">匹配得分 <span class="hint">DNA</span></label>
+          <input id="match" type="number" step="1" value="2" />
+        </div>
+        <div class="field" id="fieldMismatch">
+          <label for="mismatch">错配罚分 <span class="hint">DNA</span></label>
+          <input id="mismatch" type="number" step="1" value="-1" />
+        </div>
+        <div class="field" id="fieldGap">
+          <label for="gap">空位罚分 <span class="hint">线性 · 每个字符</span></label>
+          <input id="gap" type="number" step="1" value="-2" />
+        </div>
+        <div class="field" id="fieldGapOpen">
+          <label for="gapOpen">空位开启 <span class="hint">gapOpen</span></label>
+          <input id="gapOpen" type="number" step="1" value="-4" />
+        </div>
+        <div class="field" id="fieldGapExtend">
+          <label for="gapExtend">空位延伸 <span class="hint">gapExtend</span></label>
+          <input id="gapExtend" type="number" step="1" value="-1" />
+        </div>
+        <div class="field" id="fieldBand">
+          <label for="bandWidth">带宽 w <span class="hint">±w 列</span></label>
+          <input id="bandWidth" type="number" min="1" step="1" value="16" />
+        </div>
+        <div class="field" id="fieldSeedK">
+          <label for="seedK">种子长度 k</label>
+          <input id="seedK" type="number" min="3" max="31" step="1" value="15" />
+        </div>
+        <div class="field" id="fieldSeedW">
+          <label for="seedW">minimizer 窗口 w</label>
+          <input id="seedW" type="number" min="1" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="run-row">
+        <button id="btnRun" class="btn btn-primary" type="button">
+          <span class="btn-icon">▶</span><span id="btnRunText">开始比对</span>
+        </button>
+        <p id="algDesc" class="alg-desc"></p>
+      </div>
+      <p id="runStatus" class="run-status" role="status"></p>
+    </section>
+
+    <!-- ============ 结果区 ============ -->
+    <div id="results" hidden>
+      <div id="viewNote" class="notice" hidden></div>
+
+      <!-- 概览 -->
+      <section class="card" aria-label="比对结果概览">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span><h2>比对结果概览</h2></div>
+          <div class="head-actions">
+            <button id="btnExportJSON" class="btn btn-ghost btn-sm" type="button">导出 JSON</button>
+            <button id="btnExportFasta" class="btn btn-ghost btn-sm" type="button">导出 FASTA</button>
+            <button id="btnExportText" class="btn btn-ghost btn-sm" type="button">导出比对文本</button>
+            <button id="btnExportPng" class="btn btn-ghost btn-sm" type="button">导出比对图 PNG</button>
+          </div>
+        </div>
+        <div id="summaryGrid" class="summary-grid"></div>
+      </section>
+
+      <!-- 比对视图 -->
+      <section class="card" aria-label="比对色带视图">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span><h2>比对色带视图</h2></div>
+          <div class="zoom-bar">
+            <span class="legend"><i class="lg lg-match"></i>匹配</span>
+            <span class="legend"><i class="lg lg-pos"></i>相似替换</span>
+            <span class="legend"><i class="lg lg-mismatch"></i>错配</span>
+            <span class="legend"><i class="lg lg-gap"></i>空位</span>
+            <span class="divider"></span>
+            <button id="zoomOut" class="btn btn-ghost btn-sm" type="button">－</button>
+            <span id="zoomLabel" class="zoom-label">14 px</span>
+            <button id="zoomIn" class="btn btn-ghost btn-sm" type="button">＋</button>
+            <button id="zoomFit" class="btn btn-ghost btn-sm" type="button">适应宽度</button>
+          </div>
+        </div>
+        <div class="align-scroll" id="alignScroll">
+          <canvas id="alignCanvas"></canvas>
+        </div>
+        <div class="minimap-wrap">
+          <canvas id="alignMinimap"></canvas>
+          <span class="minimap-hint">整体分布概览 · 点击或拖动跳转</span>
+        </div>
+        <div id="alignTooltip" class="tip" hidden></div>
+        <p class="muted small" id="alignInfo"></p>
+      </section>
+
+      <!-- DP 矩阵 -->
+      <section class="card" id="dpCard" aria-label="动态规划矩阵">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span><h2>DP 矩阵热力图与回溯路径</h2></div>
+          <div class="dp-controls">
+            <button id="dpPlay" class="btn btn-ghost btn-sm" type="button">▶ 播放回溯</button>
+            <button id="dpPrev" class="btn btn-ghost btn-sm" type="button" title="上一步">◀</button>
+            <button id="dpNext" class="btn btn-ghost btn-sm" type="button" title="下一步">▶</button>
+            <input id="dpSlider" type="range" min="0" max="0" value="0" aria-label="回溯进度" />
+            <span id="dpStepLabel" class="zoom-label">0 / 0</span>
+          </div>
+        </div>
+        <div class="dp-body">
+          <canvas id="dpCanvas"></canvas>
+          <div class="dp-side">
+            <div class="dp-legend">
+              <span class="muted small">得分高低</span>
+              <canvas id="dpLegend" width="180" height="12"></canvas>
+              <div class="dp-legend-ends"><span id="dpMinLabel">min</span><span id="dpMaxLabel">max</span></div>
+            </div>
+            <p id="dpInfo" class="muted small"></p>
+            <p class="muted small">横轴为序列 B 位置，纵轴为序列 A 位置；高亮折线为最优回溯路径。</p>
+          </div>
+        </div>
+        <p id="dpNote" class="muted small" hidden></p>
+      </section>
+
+      <!-- 点阵图 -->
+      <section class="card" aria-label="点阵图">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span><h2>点阵图 Dot Plot</h2></div>
+          <div class="zoom-bar">
+            <label class="inline-field" for="dotK">匹配 k =</label>
+            <input id="dotK" class="input-mini" type="number" min="2" max="31" value="11" />
+            <span class="legend"><i class="lg lg-dot"></i>共享 k-mer</span>
+            <span class="legend"><i class="lg lg-path"></i>比对路径</span>
+            <span class="legend"><i class="lg lg-anchor"></i>种子锚点链</span>
+          </div>
+        </div>
+        <div class="dot-body">
+          <canvas id="dotCanvas"></canvas>
+          <div class="dot-side">
+            <p id="dotInfo" class="muted small"></p>
+            <p class="muted small">横轴：序列 A；纵轴：序列 B（自上而下）。主对角线上的点阵说明两条序列存在共线性同源区段。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- k-mer 统计 -->
+      <section class="card" aria-label="k-mer 统计">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span><h2>k-mer 组成与 ANI 估计</h2></div>
+          <div class="zoom-bar">
+            <label class="inline-field" for="kmerK">k =</label>
+            <input id="kmerK" class="input-mini" type="number" min="2" max="31" value="11" />
+            <label class="check"><input id="kmerCanonical" type="checkbox" checked /> 规范化（双链合并）</label>
+            <button id="btnKmerRun" class="btn btn-ghost btn-sm" type="button">重新分析</button>
+          </div>
+        </div>
+        <div id="kmerCards" class="summary-grid kmer-cards"></div>
+        <div class="spectrum-wrap">
+          <canvas id="spectrumCanvas"></canvas>
+        </div>
+        <p id="kmerNote" class="muted small">公式：J = |A∩B| / |A∪B|　　D<sub>Mash</sub> = −(1/k)·ln( 2J / (1+J) )　　ANI ≈ ( 2J / (1+J) )<sup>1/k</sup></p>
+      </section>
+
+      <!-- 性能对比 -->
+      <section class="card" aria-label="本机性能对比">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span><h2>本机性能对比</h2></div>
+          <div class="zoom-bar">
+            <label class="inline-field" for="benchN">前缀长度 N =</label>
+            <select id="benchN" class="input-mini select-mini">
+              <option value="200">200</option>
+              <option value="400" selected>400</option>
+              <option value="800">800</option>
+            </select>
+            <button id="btnBench" class="btn btn-ghost btn-sm" type="button">运行基准</button>
+          </div>
+        </div>
+        <p class="muted small">在当前浏览器内用两条序列的前 N 个字符现场计时（每个算法预热 1 次、实测 3 次取中位数），结果会随设备性能浮动。</p>
+        <p id="benchStatus" class="run-status"></p>
+        <div class="bench-body" id="benchBody" hidden>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr><th>算法</th><th>耗时 (ms)</th><th>DP 单元数</th><th>得分</th><th>相对全长单元</th></tr>
+              </thead>
+              <tbody id="benchTbody"></tbody>
+            </table>
+          </div>
+          <canvas id="benchChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <section id="emptyHint" class="empty-hint">
+      <div class="empty-icon">🧬</div>
+      <h3>选择示例或粘贴两条序列，开始一次可视化比对</h3>
+      <p>推荐先试「人血红蛋白 β 链 vs α 链」看 DP 矩阵与色带视图，再试「SARS-CoV-2 S 基因 vs 模拟变异株」体验种子链化对 3.8 kb 长序列的加速。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>SeqAlign Lab · 生物信息学课程期末项目（基础论文 + 开源项目）· 作者：叶宇恒（102400132）· 福州大学</p>
+    <p class="muted">所有计算均在浏览器本地完成，序列不会上传到任何服务器 · 以 MIT License 开源</p>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

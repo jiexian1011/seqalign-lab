@@ -1,0 +1,143 @@
+{
+  "startedAt": "2026-12-21T15:10:41.569Z",
+  "appUrl": "http://127.0.0.1:5173/",
+  "checks": [
+    {
+      "name": "页面标题正确",
+      "pass": true,
+      "detail": "SeqAlign Lab · 序列比对可视化实验室"
+    },
+    {
+      "name": "首次自动比对完成（Gotoh 全局，HBB vs HBA）",
+      "pass": true,
+      "detail": "完成：Gotoh 仿射罚分（全局比对），得分 282，一致度 42.3%，耗时 3.80 ms。"
+    },
+    {
+      "name": "比对色带 Canvas 已渲染",
+      "pass": true,
+      "detail": "{\"w\":1243,\"h\":78,\"cssW\":\"1243px\"}"
+    },
+    {
+      "name": "DP 矩阵视图可见且有回溯步数",
+      "pass": true,
+      "detail": "149 / 149"
+    },
+    {
+      "name": "k-mer 统计卡片已渲染（8 项）",
+      "pass": true,
+      "detail": "8 cards"
+    },
+    {
+      "name": "点阵图 Canvas 已渲染",
+      "pass": true,
+      "detail": "{\"w\":640,\"h\":640}"
+    },
+    {
+      "name": "页面无横向溢出",
+      "pass": true,
+      "detail": "1360 <= 1360"
+    },
+    {
+      "name": "色带悬停提示可用",
+      "pass": true,
+      "detail": "列 9 / 149 · 匹配 | A #9 K　B #8 K | 列得分 +5"
+    },
+    {
+      "name": "DP 回溯单步控件生效",
+      "pass": true,
+      "detail": "149 / 149 -> 148 / 149"
+    },
+    {
+      "name": "比对视图缩放生效",
+      "pass": true,
+      "detail": "14 px -> 15 px"
+    },
+    {
+      "name": "SARS-CoV-2（3822 bp）种子链化比对完成",
+      "pass": true,
+      "detail": "完成：种子-链化-带状精化（全局比对），得分 7243，一致度 97.7%，耗时 20.6 ms。"
+    },
+    {
+      "name": "种子链化结果包含锚点/带宽卡片",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "长序列 DP 矩阵按预期隐藏并给出说明",
+      "pass": true,
+      "detail": "种子-链化算法只计算锚点引导带内的单元，没有全长 DP 矩阵；请在「点阵图」中查看种子锚点链，或改用 NW / Gotoh 观察完整矩阵。"
+    },
+    {
+      "name": "长序列比对色带 Canvas 已渲染",
+      "pass": true,
+      "detail": "28341px"
+    },
+    {
+      "name": "SARS 示例 k-mer 面板已更新",
+      "pass": true,
+      "detail": "A 去重 k-mer 种数 3,793 B 去重 k-mer 种数 3,788 共享 k-mer 种数 2,954 Jaccard 指数 J 0.6384 包含度 A→B 77.9% 包含度 B→A 78.0% Mash 距离 D 0.02"
+    },
+    {
+      "name": "对超长序列的全长 Gotoh 给出拦截提示",
+      "pass": true,
+      "detail": "序列较长（3822 × 3819 = 14.60 M 个 DP 单元），全长动态规划会占用大量内存并耗时较长。请改用「带状 DP」或「种子-链化-带状精化」算法。"
+    },
+    {
+      "name": "Hirschberg 运行并提示不保留 DP 矩阵",
+      "pass": true,
+      "detail": "完成：Hirschberg 线性空间（全局比对），得分 264，一致度 43.6%，耗时 2.90 ms。"
+    },
+    {
+      "name": "浏览器内基准测试输出 5 个算法行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "基准一致性校验通过",
+      "pass": true,
+      "detail": "基准完成（前缀长度 N = 142）。得分一致性校验：NW = Hirschberg：一致；NW = 带状 DP：一致；Gotoh = 种子链化：一致。"
+    },
+    {
+      "name": "移动端 390px 无横向溢出",
+      "pass": true,
+      "detail": "{\"innerW\":409,\"scrollW\":409,\"overflow\":false,\"seqGridCols\":\"332px\"}"
+    },
+    {
+      "name": "运行期无未捕获异常",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "运行期无 console.error",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": [],
+  "screenshots": [
+    {
+      "name": "screenshot-overview.png",
+      "width": 1360,
+      "height": 3187
+    },
+    {
+      "name": "screenshot-sars-seeded.png",
+      "width": 1360,
+      "height": 2691
+    },
+    {
+      "name": "screenshot-hbb-gotoh.png",
+      "width": 1360,
+      "height": 3157
+    },
+    {
+      "name": "screenshot-mobile.png",
+      "width": 409,
+      "height": 4495
+    }
+  ],
+  "ok": true,
+  "finishedAt": "2026-12-21T15:10:45.237Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

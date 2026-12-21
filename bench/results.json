@@ -1,0 +1,522 @@
+{
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "win32 10.0.26300",
+    "cpu": "AMD Ryzen 7 7840H with Radeon 780M Graphics",
+    "cores": 16,
+    "totalMemGB": 15.2,
+    "arch": "x64"
+  },
+  "generatedAt": "2026-12-21T15:12:00.211Z",
+  "protocol": "每个测量项先预热 1 次，再重复运行 7 次取中位数；时间由 performance.now() 获得；输入序列由固定种子的伪随机数生成，可完全复现。",
+  "experiments": {
+    "mutationRates": [
+      {
+        "rate": 0,
+        "lenB": 403,
+        "gotohScore": 781,
+        "seededScore": 781,
+        "scoreEqual": true,
+        "gotohMs": 3.877,
+        "seededMs": 2.656,
+        "speedup": 1.46,
+        "gotohCells": 161200,
+        "seededCells": 12555,
+        "identity": 0.988,
+        "chainLength": 21,
+        "anchors": 59,
+        "bandWidth": 16,
+        "retries": 0
+      },
+      {
+        "rate": 0.01,
+        "lenB": 402,
+        "gotohScore": 778,
+        "seededScore": 778,
+        "scoreEqual": true,
+        "gotohMs": 3.001,
+        "seededMs": 1.118,
+        "speedup": 2.68,
+        "gotohCells": 160800,
+        "seededCells": 12537,
+        "identity": 0.985,
+        "chainLength": 18,
+        "anchors": 56,
+        "bandWidth": 16,
+        "retries": 0
+      },
+      {
+        "rate": 0.02,
+        "lenB": 400,
+        "gotohScore": 764,
+        "seededScore": 764,
+        "scoreEqual": true,
+        "gotohMs": 2.46,
+        "seededMs": 1.258,
+        "speedup": 1.96,
+        "gotohCells": 160000,
+        "seededCells": 12555,
+        "identity": 0.98,
+        "chainLength": 18,
+        "anchors": 50,
+        "bandWidth": 16,
+        "retries": 0
+      },
+      {
+        "rate": 0.05,
+        "lenB": 403,
+        "gotohScore": 705,
+        "seededScore": 705,
+        "scoreEqual": true,
+        "gotohMs": 3.485,
+        "seededMs": 1.219,
+        "speedup": 2.86,
+        "gotohCells": 161200,
+        "seededCells": 12505,
+        "identity": 0.94,
+        "chainLength": 11,
+        "anchors": 28,
+        "bandWidth": 16,
+        "retries": 0
+      },
+      {
+        "rate": 0.1,
+        "lenB": 402,
+        "gotohScore": 622,
+        "seededScore": 622,
+        "scoreEqual": true,
+        "gotohMs": 2.66,
+        "seededMs": 1.037,
+        "speedup": 2.57,
+        "gotohCells": 160800,
+        "seededCells": 12483,
+        "identity": 0.888,
+        "chainLength": 7,
+        "anchors": 10,
+        "bandWidth": 16,
+        "retries": 0
+      }
+    ],
+    "lengthScaling": [
+      {
+        "n": 200,
+        "lenB": 200,
+        "fullCells": 40000,
+        "nw": {
+          "ms": 0.396,
+          "score": 388,
+          "cells": 40000,
+          "ratio": 1,
+          "identity": 0.98,
+          "extra": null
+        },
+        "gotoh": {
+          "ms": 0.653,
+          "score": 384,
+          "cells": 40000,
+          "ratio": 1,
+          "identity": 0.98,
+          "extra": null
+        },
+        "hirschberg": {
+          "ms": 2.121,
+          "score": 388,
+          "cells": 40000,
+          "ratio": 1,
+          "identity": 0.98,
+          "extra": null
+        },
+        "banded": {
+          "ms": 0.503,
+          "score": 388,
+          "cells": 6361,
+          "ratio": 0.159,
+          "identity": 0.98,
+          "extra": {
+            "touchedEdge": false
+          }
+        },
+        "seeded": {
+          "ms": 0.449,
+          "score": 384,
+          "cells": 6039,
+          "ratio": 0.151,
+          "identity": 0.98,
+          "extra": {
+            "retries": 0,
+            "bandWidth": 16
+          }
+        },
+        "checks": {
+          "nwEqHirschberg": true,
+          "nwEqBanded": true,
+          "gotohEqSeeded": true
+        }
+      },
+      {
+        "n": 400,
+        "lenB": 400,
+        "fullCells": 160000,
+        "nw": {
+          "ms": 1.206,
+          "score": 779,
+          "cells": 160000,
+          "ratio": 1,
+          "identity": 0.983,
+          "extra": null
+        },
+        "gotoh": {
+          "ms": 2.563,
+          "score": 772,
+          "cells": 160000,
+          "ratio": 1,
+          "identity": 0.983,
+          "extra": null
+        },
+        "hirschberg": {
+          "ms": 2.182,
+          "score": 779,
+          "cells": 160000,
+          "ratio": 1,
+          "identity": 0.983,
+          "extra": null
+        },
+        "banded": {
+          "ms": 0.165,
+          "score": 779,
+          "cells": 12961,
+          "ratio": 0.081,
+          "identity": 0.983,
+          "extra": {
+            "touchedEdge": false
+          }
+        },
+        "seeded": {
+          "ms": 0.883,
+          "score": 772,
+          "cells": 12495,
+          "ratio": 0.0781,
+          "identity": 0.983,
+          "extra": {
+            "retries": 0,
+            "bandWidth": 16
+          }
+        },
+        "checks": {
+          "nwEqHirschberg": true,
+          "nwEqBanded": true,
+          "gotohEqSeeded": true
+        }
+      },
+      {
+        "n": 800,
+        "lenB": 799,
+        "fullCells": 639200,
+        "nw": {
+          "ms": 5.538,
+          "score": 1518,
+          "cells": 639200,
+          "ratio": 1,
+          "identity": 0.966,
+          "extra": null
+        },
+        "gotoh": {
+          "ms": 9.229,
+          "score": 1481,
+          "cells": 639200,
+          "ratio": 1,
+          "identity": 0.966,
+          "extra": null
+        },
+        "hirschberg": {
+          "ms": 8.289,
+          "score": 1518,
+          "cells": 639200,
+          "ratio": 1,
+          "identity": 0.966,
+          "extra": null
+        },
+        "banded": {
+          "ms": 1.38,
+          "score": 1518,
+          "cells": 26161,
+          "ratio": 0.0409,
+          "identity": 0.966,
+          "extra": {
+            "touchedEdge": false
+          }
+        },
+        "seeded": {
+          "ms": 2.046,
+          "score": 1481,
+          "cells": 25683,
+          "ratio": 0.0402,
+          "identity": 0.966,
+          "extra": {
+            "retries": 0,
+            "bandWidth": 16
+          }
+        },
+        "checks": {
+          "nwEqHirschberg": true,
+          "nwEqBanded": true,
+          "gotohEqSeeded": true
+        }
+      },
+      {
+        "n": 1000,
+        "lenB": 1003,
+        "fullCells": 1003000,
+        "nw": {
+          "ms": 7.565,
+          "score": 1922,
+          "cells": 1003000,
+          "ratio": 1,
+          "identity": 0.973,
+          "extra": null
+        },
+        "gotoh": {
+          "ms": 14.908,
+          "score": 1889,
+          "cells": 1003000,
+          "ratio": 1,
+          "identity": 0.973,
+          "extra": null
+        },
+        "hirschberg": {
+          "ms": 11.884,
+          "score": 1922,
+          "cells": 1003000,
+          "ratio": 1,
+          "identity": 0.973,
+          "extra": null
+        },
+        "banded": {
+          "ms": 0.405,
+          "score": 1922,
+          "cells": 32761,
+          "ratio": 0.0327,
+          "identity": 0.973,
+          "extra": {
+            "touchedEdge": false
+          }
+        },
+        "seeded": {
+          "ms": 2.402,
+          "score": 1889,
+          "cells": 32301,
+          "ratio": 0.0322,
+          "identity": 0.973,
+          "extra": {
+            "retries": 0,
+            "bandWidth": 16
+          }
+        },
+        "checks": {
+          "nwEqHirschberg": true,
+          "nwEqBanded": true,
+          "gotohEqSeeded": true
+        }
+      }
+    ],
+    "seededScaling": [
+      {
+        "n": 1000,
+        "lenB": 999,
+        "ms": 2.37,
+        "cells": 32405,
+        "ratio": 0.03244,
+        "score": 1913,
+        "identity": 0.979,
+        "anchors": 125,
+        "chainLength": 46,
+        "bandWidth": 16,
+        "retries": 0,
+        "touchedEdge": false
+      },
+      {
+        "n": 2000,
+        "lenB": 2001,
+        "ms": 5.032,
+        "cells": 65271,
+        "ratio": 0.01631,
+        "score": 3787,
+        "identity": 0.976,
+        "anchors": 229,
+        "chainLength": 83,
+        "bandWidth": 16,
+        "retries": 0,
+        "touchedEdge": false
+      },
+      {
+        "n": 4000,
+        "lenB": 4006,
+        "ms": 9.896,
+        "cells": 131283,
+        "ratio": 0.00819,
+        "score": 7566,
+        "identity": 0.975,
+        "anchors": 485,
+        "chainLength": 172,
+        "bandWidth": 16,
+        "retries": 0,
+        "touchedEdge": false
+      },
+      {
+        "n": 8000,
+        "lenB": 8015,
+        "ms": 20.678,
+        "cells": 263375,
+        "ratio": 0.00411,
+        "score": 15065,
+        "identity": 0.972,
+        "anchors": 903,
+        "chainLength": 330,
+        "bandWidth": 16,
+        "retries": 0,
+        "touchedEdge": false
+      },
+      {
+        "n": 16000,
+        "lenB": 16003,
+        "ms": 42.407,
+        "cells": 527291,
+        "ratio": 0.00206,
+        "score": 30081,
+        "identity": 0.972,
+        "anchors": 1600,
+        "chainLength": 619,
+        "bandWidth": 16,
+        "retries": 0,
+        "touchedEdge": false
+      }
+    ],
+    "kmerAni": [
+      {
+        "rate": 0,
+        "trueIdentity": 1,
+        "shared": 3986,
+        "distinctA": 3986,
+        "distinctB": 3986,
+        "jaccard": 1,
+        "mashDistance": 0,
+        "aniEstimate": 1,
+        "absError": 0
+      },
+      {
+        "rate": 0.005,
+        "trueIdentity": 0.9948,
+        "shared": 3671,
+        "distinctA": 3986,
+        "distinctB": 3986,
+        "jaccard": 0.8535,
+        "mashDistance": 0.0055,
+        "aniEstimate": 0.9945,
+        "absError": 0.0002
+      },
+      {
+        "rate": 0.01,
+        "trueIdentity": 0.9905,
+        "shared": 3452,
+        "distinctA": 3986,
+        "distinctB": 3986,
+        "jaccard": 0.7637,
+        "mashDistance": 0.0096,
+        "aniEstimate": 0.9905,
+        "absError": 0
+      },
+      {
+        "rate": 0.02,
+        "trueIdentity": 0.9795,
+        "shared": 2955,
+        "distinctA": 3986,
+        "distinctB": 3986,
+        "jaccard": 0.589,
+        "mashDistance": 0.02,
+        "aniEstimate": 0.9802,
+        "absError": 0.0007
+      },
+      {
+        "rate": 0.05,
+        "trueIdentity": 0.9513,
+        "shared": 1912,
+        "distinctA": 3986,
+        "distinctB": 3986,
+        "jaccard": 0.3155,
+        "mashDistance": 0.049,
+        "aniEstimate": 0.9522,
+        "absError": 0.001
+      },
+      {
+        "rate": 0.1,
+        "trueIdentity": 0.9038,
+        "shared": 959,
+        "distinctA": 3986,
+        "distinctB": 3986,
+        "jaccard": 0.1367,
+        "mashDistance": 0.095,
+        "aniEstimate": 0.9094,
+        "absError": 0.0056
+      }
+    ],
+    "realData": [
+      {
+        "name": "人 HBB vs HBA（蛋白质）",
+        "algorithm": "gotoh(BLOSUM62, open -11, ext -1)",
+        "lenA": 147,
+        "lenB": 142,
+        "ms": 1.001,
+        "cells": 20874,
+        "score": 282,
+        "identity": 0.423,
+        "identityNoGaps": 0.45,
+        "similarity": 0.591,
+        "columns": 149,
+        "gaps": 9
+      },
+      {
+        "name": "人 HBB vs HBA（线性 gap=-8，NW/Hirschberg 得分对照）",
+        "algorithm": "nw=264, hirschberg=264",
+        "lenA": 147,
+        "lenB": 142,
+        "ms": 1.733,
+        "cells": 20874,
+        "score": 264,
+        "equal": true
+      },
+      {
+        "name": "人 HBB vs 小鼠 HBB（蛋白质）",
+        "algorithm": "gotoh(BLOSUM62, open -11, ext -1)",
+        "lenA": 147,
+        "lenB": 147,
+        "ms": 1.029,
+        "cells": 21609,
+        "score": 638,
+        "identity": 0.803,
+        "identityNoGaps": 0.803,
+        "similarity": 0.898,
+        "columns": 147,
+        "gaps": 0
+      },
+      {
+        "name": "SARS-CoV-2 S 基因 vs 模拟变异株（3822 bp）",
+        "algorithm": "seeded(仿射, k=15, w=10, 带宽 16)",
+        "lenA": 3822,
+        "lenB": 3819,
+        "ms": 9.985,
+        "cells": 125409,
+        "fullCells": 14596218,
+        "ratio": 0.0086,
+        "score": 7243,
+        "identity": 0.977,
+        "anchors": 463,
+        "chainLength": 163,
+        "bandWidth": 16,
+        "retries": 0,
+        "columns": 3833,
+        "gaps": 25
+      }
+    ]
+  },
+  "elapsedSeconds": 1.7
+}
