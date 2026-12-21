@@ -5,3 +5,7 @@ Thumbs.db
 .vscode/
 .idea/
 tmp/
+
+# paper build intermediates
+docs/paper/preview/
+docs/paper/preview.pdf
